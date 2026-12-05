@@ -1,0 +1,46 @@
+﻿<Window x:Class="TimesheetSystem.WpfClient.Views.AbsenceEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заявление на отсутствие" Height="480" Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Новое заявление" 
+                   FontSize="18" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" 
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Тип отсутствия" Style="{StaticResource FieldLabel}"/>
+            <ComboBox x:Name="TypeComboBox" Height="36" Margin="0,0,0,15">
+                <ComboBoxItem Tag="1" Content="Отпуск"/>
+                <ComboBoxItem Tag="2" Content="Больничный"/>
+                <ComboBoxItem Tag="3" Content="Командировка"/>
+                <ComboBoxItem Tag="4" Content="Отгул"/>
+            </ComboBox>
+
+            <TextBlock Text="Дата начала" Style="{StaticResource FieldLabel}"/>
+            <DatePicker x:Name="StartDatePicker" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Дата окончания" Style="{StaticResource FieldLabel}"/>
+            <DatePicker x:Name="EndDatePicker" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Комментарий" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="CommentBox" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Отмена" Click="CancelButton_Click" 
+                    Foreground="{StaticResource TextColorBrush}" BorderBrush="{StaticResource BorderBrush}" 
+                    BorderThickness="1" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Отправить" Click="SaveButton_Click" Width="120"/>
+        </StackPanel>
+    </Grid>
+</Window>

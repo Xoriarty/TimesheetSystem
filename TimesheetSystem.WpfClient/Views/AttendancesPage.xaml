@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="TimesheetSystem.WpfClient.Views.AttendancesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:TimesheetSystem.WpfClient.ViewModels"
+             Background="Transparent">
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Button Content="Обновить" Command="{Binding LoadAttendancesCommand}" 
+                    Style="{StaticResource SidebarButton}" 
+                    Foreground="{StaticResource TextColorBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"/>
+        </Grid>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="1">
+            <DataGrid ItemsSource="{Binding Attendances}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                    <DataGridTextColumn Header="Сотрудник ID" Binding="{Binding EmployeeId}" Width="120"/>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat='dd.MM.yyyy'}" Width="120"/>
+                    <DataGridTextColumn Header="Приход" Binding="{Binding CheckInTime, StringFormat='HH:mm'}" Width="100"/>
+                    <DataGridTextColumn Header="Уход" Binding="{Binding CheckOutTime, StringFormat='HH:mm'}" Width="100"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
